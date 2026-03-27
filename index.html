@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="ph ph-books"></i>
+                <span>LMS Portal</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-target="dashboard-view">
+                    <i class="ph ph-squares-four"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-target="books-view">
+                    <i class="ph ph-book-open"></i>
+                    <span>Books</span>
+                </a>
+                <a href="#" class="nav-item" data-target="issues-view">
+                    <i class="ph ph-users"></i>
+                    <span>Issues</span>
+                </a>
+                <a href="#" class="nav-item" data-target="overdue-view">
+                    <i class="ph ph-warning-circle"></i>
+                    <span>Overdue</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <h1 id="page-title">Dashboard</h1>
+                <div class="user-profile">
+                    <div class="avatar">
+                        <i class="ph ph-user"></i>
+                    </div>
+                    <span>Librarian</span>
+                </div>
+            </header>
+
+            <!-- Views Container -->
+            <div class="views-container">
+
+                <!-- 1. Dashboard View -->
+                <section id="dashboard-view" class="view active">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="ph ph-book"></i></div>
+                            <div class="stat-details">
+                                <h3>Total Books</h3>
+                                <p id="stat-total-books">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon issue"><i class="ph ph-arrow-circle-up"></i></div>
+                            <div class="stat-details">
+                                <h3>Issued Books</h3>
+                                <p id="stat-issued-books">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon warning"><i class="ph ph-warning"></i></div>
+                            <div class="stat-details">
+                                <h3>Overdue</h3>
+                                <p id="stat-overdue-books">0</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-sections">
+                        <div class="card recent-activity">
+                            <div class="card-header">
+                                <h2>Books Nearing Deadline</h2>
+                            </div>
+                            <div class="card-body">
+                                <ul id="nearing-deadline-list" class="activity-list">
+                                    <!-- Populated by JS -->
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. Books View -->
+                <section id="books-view" class="view hidden">
+                    <div class="action-bar">
+                        <h2>Book Management</h2>
+                        <button class="btn btn-primary" id="btn-add-book">
+                            <i class="ph ph-plus"></i> Add New Book
+                        </button>
+                    </div>
+
+                    <!-- Add Book Form (Hidden by default, can be a modal or inline) -->
+                    <div id="add-book-section" class="form-section hidden glass-card">
+                        <h3>Add a New Book</h3>
+                        <form id="add-book-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="book-title">Title</label>
+                                    <input type="text" id="book-title" required placeholder="Enter book title">
+                                </div>
+                                <div class="form-group">
+                                    <label for="book-author">Author</label>
+                                    <input type="text" id="book-author" required placeholder="Enter author name">
+                                </div>
+                                <div class="form-group">
+                                    <label for="book-quantity">Quantity</label>
+                                    <input type="number" id="book-quantity" required min="1" placeholder="Stock">
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">Save Book</button>
+                                <button type="button" class="btn btn-secondary" id="btn-cancel-add-book">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Books Table -->
+                    <div class="table-container glass-card">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Title</th>
+                                    <th>Author</th>
+                                    <th>Available Qty</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="books-table-body">
+                                <tr>
+                                    <td colspan="5" class="empty-state">No books available. Add a new book to start.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 3. Issues View -->
+                <section id="issues-view" class="view hidden">
+                    <div class="action-bar">
+                        <h2>Issue Management</h2>
+                        <button class="btn btn-primary" id="btn-issue-book">
+                            <i class="ph ph-hand-coins"></i> Issue a Book
+                        </button>
+                    </div>
+
+                    <!-- Issue Book Form -->
+                    <div id="issue-book-section" class="form-section hidden glass-card">
+                        <h3>Issue Book to Student</h3>
+                        <form id="issue-book-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="issue-book-select">Select Book</label>
+                                    <select id="issue-book-select" required>
+                                        <!-- Options populated by JS -->
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="student-name">Student Name</label>
+                                    <input type="text" id="student-name" required placeholder="John Doe">
+                                </div>
+                                <div class="form-group">
+                                    <label for="student-id">Student ID</label>
+                                    <input type="text" id="student-id" required placeholder="S12345">
+                                </div>
+                                <div class="form-group">
+                                    <label for="student-phone">Phone Number</label>
+                                    <input type="tel" id="student-phone" required placeholder="1234567890">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="issue-date">Issue Date</label>
+                                    <input type="date" id="issue-date" required>
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">Issue Book</button>
+                                <button type="button" class="btn btn-secondary" id="btn-cancel-issue-book">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Issued Books Table -->
+                    <div class="table-container glass-card">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Student</th>
+                                    <th>Book</th>
+                                    <th>Issue Date</th>
+                                    <th>Return Deadline</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="issued-table-body">
+                                <tr>
+                                    <td colspan="6" class="empty-state">No active issues at the moment.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 4. Overdue View -->
+                <section id="overdue-view" class="view hidden">
+                    <div class="action-bar">
+                        <h2>Overdue Books</h2>
+                    </div>
+                    
+                    <div class="table-container glass-card border-danger">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Student</th>
+                                    <th>Phone</th>
+                                    <th>Book</th>
+                                    <th>Deadline</th>
+                                    <th>Overdue By</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="overdue-table-body">
+                                <tr>
+                                    <td colspan="6" class="empty-state">No overdue books. Excellent!</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals (Extend Deadline) -->
+    <div id="extend-modal" class="modal hidden">
+        <div class="modal-content glass-card">
+            <h3>Extend Deadline</h3>
+            <p>Current Deadline: <span id="modal-current-deadline"></span></p>
+            <div class="form-group" style="margin-top: 1rem;">
+                <label for="extend-days">Days to extend:</label>
+                <input type="number" id="extend-days" min="1" max="60" value="7">
+            </div>
+            <div class="modal-actions" style="margin-top: 1.5rem; display: flex; gap: 1rem;">
+                <button class="btn btn-primary" id="btn-confirm-extend">Confirm</button>
+                <button class="btn btn-secondary" id="btn-close-modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
